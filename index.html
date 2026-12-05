@@ -44,8 +44,11 @@
       resBox.innerText = "Loading...";
 
       try {
-        const url = `https://www.google.com/async/gemini?q=${encodeURIComponent(prompt)}`;
-        const res = await fetch(url, {
+        const url = new URL("https://www.google.com/async/folif");
+        url.search = "srtst=AHP7uf7YxYWS2goh0n3VqavzsqnfOITNGQ%3A1796475893345&ei=9QsUa63BEbf6i-gPzJSz8Q8&yv=3&cs=0&sca_esv=3d29df6f18e7399b&udm=50&stkp=0&csuir=0&elrc=CmowYTRzbGdRTlZWdVV3MjdfeE5GZTYyOUdkc0pnQUpTM05tZmE1Ml9DaTdCWnZYVlZ2dlNhX1NfbmR2dmNINUQ4eGF6WW11aVpOUHptdWJqaVhLMFBDelRxVEE5eFhna0F2WEoxNXVEOUNnEhc5UXNVYTYzQkViZjZpLWdQekpTejhROBoLeFFPdDM2cTRfMWM&mstk=AUtExfB9H0cJL6IAMzn54DEc4GkD113e30FmkJAaYNabeWwk6xRScmmmjpOKx2IRWG4StoNwvMTm-HUUr3YU75Zfck82qeYEksOsgiMnboEq4OEFrWEV9e0kSnNBOCQLAzWeFbFYjV-pStx_sBjeTCvlqQVFnDYyoS5Jchk&ved=1t%3A244952&category=search-202&async=_fmt:adl,_snbasecss:https%3A%2F%2Fwww.gstatic.com%2F_%2Fmss%2Fsearch-next%2F_%2Fss%2Fk%3Dsearch-next.aim.pd-1OU3NI_Q.R.B1.O%2Fam%3DAEAIAAAAAAgAAHGBAEABDgJgAAAAAAAAAAAAAAAAAAABgABACIAAAAAAAAAAAAAAAAAAAAAAgAAAAAANAAAAAgIAAAABAAAAAAAAABQEAwAAAAAAAAAgRAAAAAAAAAAAAAACAEAAAAAAAAAAAAAAAAAIIAAkCACEAgAAAAABAAAAAAAASEQAQCEAABBAAAAhCAAAAAAABAAAAAgwAAAAAACAFQAGAEAAAAAABAAAAAAAAAAQAAAAAAAAAAAAAFIAAIAAAgAAQAICAAAAAADABwAAAAAAAAAAAAAgBgBEAAAAAAAAAAAAAGAASLqApAAAAAAg%2Fd%3D1%2Fexcm%3DA3170e%2CAYMAib%2CAiz46d%2CAo6dnf%2CBUQKId%2CD1nDFc%2CDVhgpe%2CDYv9hf%2CE1OJWe%2CFWrJQc%2CFckSrf%2CGOIblc%2CGnLh6e%2CGzX45e%2CHgcyqc%2CHoxWed%2CIFMiAc%2CIvcIwd%2CKGeR3c%2CKW21Cc%2CKfEuY%2CKrerH%2CLMHMdf%2CLZgmFf%2CLdMUzc%2CMj4Vdc%2CN8PT0%2COLGFD%2CQG8Nu%2CRRnwfd%2CRviR3d%2CRx97Ze%2CRxOQb%2CSJL2bc%2CSf1mud%2CTdu1Vc%2CU6xdnf%2CULaZxb%2CVnu7zd%2CW8NV9d%2CWr4gwf%2CXivzbe%2CXmAqMd%2CYKSG0b%2CYtKfce%2CZD7zHc%2Ca419X%2CaCivSc%2CayDvec%2Cb0UbN%2Cb4fE6b%2CbE9Rne%2CbFSVMd%2CbFSsRb%2CbT5qhd%2CbleDh%2CcG5zff%2CcnEW1c%2CcxU6rb%2CdMpPMc%2Ce70zne%2CekwxJe%2CeucJfe%2CfWuSJe%2Cfrqn5c%2Cg0BaKe%2ChHUugd%2Ci2CFtb%2CiIDHec%2Cify6x%2Cj3lLFf%2CjCUWrb%2Cjstugb%2Ck2SZUc%2CkOrAqe%2ClpGRcd%2Clt3iAf%2CmElCYc%2CmH3LZe%2CmRrz6%2Cn9Azi%2CnCphfe%2Cnb2sbe%2Cnx4H1c%2CpGL8Nd%2Cq5FsKc%2Cr8Wye%2CrRecze%2CrXUgd%2CrgWv3d%2CrjxeEe%2CsUqRkc%2CsecKrf%2Ct4jSFb%2CtyP7Ic%2Cu6AtJb%2Cw0tqF%2Cwj3ibd%2CxNyIce%2CxgST2d%2CxyZB%2CykDVbd%2CyxVckb%2CzLVn4b%2Fed%3D1%2Fdg%3D2%2Fujg%3D1%2Frs%3DAE5fCmSvfIqwOI6rHc2IO_p0d3-RwNs3Qw,_xsrf:AHP7uf52RazW9MOzURZo_SbA7E9dadGXnQ%3A1796476033107";
+        url.searchParams.set("q", prompt);
+
+        const res = await fetch(url.toString(), {
           method: "GET"
         });
 
